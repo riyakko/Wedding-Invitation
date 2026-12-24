@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { submitRSVP } from '../utils/rsvpService'
+import AddToCalendar from './AddToCalendar'
 import { FloralDivider } from './BotanicalArt'
 
 const INITIAL_FORM = {
@@ -150,6 +151,11 @@ export default function RsvpForm() {
                 </div>
               )}
             </dl>
+
+            {/* Prominent Add to Calendar CTA when guest Joyfully Accepts */}
+            {submittedRecord.attending === 'accepts' && (
+              <AddToCalendar variant="prominent" />
+            )}
 
             <button
               type="button"
@@ -324,6 +330,13 @@ export default function RsvpForm() {
               )}
             </button>
           </form>
+        )}
+
+        {/* Subtle Secondary Add to Calendar Action inside RSVP Card */}
+        {!submittedRecord && (
+          <div className="relative z-10">
+            <AddToCalendar variant="subtle" />
+          </div>
         )}
 
         {/* Alternative Contact */}

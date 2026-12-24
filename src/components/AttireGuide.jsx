@@ -8,40 +8,6 @@ const MOTIF_COLORS = [
   { name: 'Taupe', hex: '#8B7E74', border: '#6F635B' },
 ]
 
-const REMINDERS = [
-  {
-    title: 'Be on time',
-    subtitle: 'Arrive 30 minutes early so you don’t miss our vows',
-    icon: (
-      <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="14" cy="14" r="9.5" />
-        <polyline points="14 8.5 14 14 17.5 16" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Finish the event',
-    subtitle: 'Stay with us through the meal, program, and send off',
-    icon: (
-      <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 5H20M8 23H20" />
-        <path d="M9.5 5V8.5C9.5 11.2 14 13 14 14C14 15 9.5 16.8 9.5 19.5V23" />
-        <path d="M18.5 5V8.5C18.5 11.2 14 13 14 14C14 15 18.5 16.8 18.5 19.5V23" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Enjoy and have fun',
-    subtitle: 'Celebrate, laugh, and make wonderful memories with us',
-    icon: (
-      <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 21.5C14 21.5 6.5 16.8 6.5 11.3C6.5 8.8 8.4 7 10.7 7C12.1 7 13.3 7.7 14 8.8C14.7 7.7 15.9 7 17.3 7C19.6 7 21.5 8.8 21.5 11.3C21.5 16.8 14 21.5 14 21.5Z" />
-        <path d="M21 5.5L21.5 7L23 7.5L21.5 8L21 9.5L20.5 8L19 7.5L20.5 7L21 5.5Z" />
-      </svg>
-    ),
-  },
-]
-
 function AttireIllustrations() {
   return (
     <svg
@@ -57,9 +23,7 @@ function AttireIllustrations() {
 
       {/* 1. Champagne Midi / Formal Gown */}
       <g transform="translate(26, 12)">
-        {/* Hanger / Shoulder neckline */}
         <path d="M26 16C26 11 32 9 36 13" stroke="#8B7E74" strokeWidth="1.1" strokeLinecap="round" />
-        {/* Bodice */}
         <path
           d="M21 24L25 22L31 28L37 22L41 24L38 48H24L21 24Z"
           fill="#E6D5B8"
@@ -67,7 +31,6 @@ function AttireIllustrations() {
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        {/* Flowing A-line Skirt */}
         <path
           d="M24 48H38L51 124C44 128 18 128 11 124L24 48Z"
           fill="#E6D5B8"
@@ -75,7 +38,6 @@ function AttireIllustrations() {
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        {/* Waist ribbon & subtle pleat lines */}
         <line x1="23.5" y1="48" x2="38.5" y2="48" stroke="#8B7E74" strokeWidth="1.5" />
         <path d="M31 52L28 123M35 52L40 123" stroke="#CBB59F" strokeWidth="0.9" />
       </g>
@@ -102,11 +64,8 @@ function AttireIllustrations() {
 
       {/* 3. Taupe Tailored Suit */}
       <g transform="translate(166, 12)">
-        {/* Collar & Ivory Dress Shirt */}
         <path d="M26 20H42L34 48L26 20Z" fill="#FAF7F2" stroke="#6F635B" strokeWidth="1" />
-        {/* Tie */}
         <path d="M34 25L36 42L34 46L32 42L34 25Z" fill="#CBB59F" stroke="#6F635B" strokeWidth="0.8" />
-        {/* Suit Jacket */}
         <path
           d="M16 26L26 20L34 48L42 20L52 26L56 76H47L46 46V82H22V46L21 76H12L16 26Z"
           fill="#8B7E74"
@@ -114,7 +73,6 @@ function AttireIllustrations() {
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        {/* Trousers */}
         <path
           d="M23 82H45L47 128H37L34 94L31 128H21L23 82Z"
           fill="#8B7E74"
@@ -126,7 +84,6 @@ function AttireIllustrations() {
 
       {/* 4. Ivory Shirt & Beige Trousers (Semi-Formal) */}
       <g transform="translate(234, 16)">
-        {/* Dress Shirt */}
         <path
           d="M16 22L25 18L31 24L37 18L46 22L50 66H42L41 40V70H21V40L20 66H12L16 22Z"
           fill="#FAF7F2"
@@ -135,7 +92,6 @@ function AttireIllustrations() {
           strokeLinejoin="round"
         />
         <line x1="31" y1="24" x2="31" y2="70" stroke="#CBB59F" strokeWidth="0.9" />
-        {/* Slacks */}
         <path
           d="M21 70H41L43 124H34L31 86L28 124H19L21 70Z"
           fill="#D9C5B2"
@@ -233,33 +189,6 @@ export default function AttireGuide() {
           special. If you wish to bless us with a gift, anything from the heart
           small or big will be lovingly appreciated and treasured.
         </p>
-      </div>
-
-      {/* Gentle Reminders (3 Clean Cards) */}
-      <div>
-        <p className="text-center text-[11px] font-medium uppercase tracking-[0.28em] text-taupe">
-          Gentle Reminders
-        </p>
-        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-          {REMINDERS.map((item) => (
-            <div
-              key={item.title}
-              className="flex sm:flex-col items-center gap-4 sm:gap-2.5 rounded-2xl border border-champagne-deep/85 bg-ivory-pure/90 px-5 py-4 sm:px-4 sm:py-5 text-left sm:text-center shadow-xs"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-champagne-deep bg-champagne/30 text-taupe-dark">
-                {item.icon}
-              </div>
-              <div>
-                <h4 className="font-serif text-lg font-medium text-ink leading-snug">
-                  {item.title}
-                </h4>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-taupe">
-                  {item.subtitle}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )

@@ -4,12 +4,13 @@ import {
   FloatingPetals,
   FloralDivider,
   InterlockingRings,
-  MonogramCrest,
 } from './components/BotanicalArt'
+import MonogramCrest from './components/MonogramCrest'
 import CountdownTimer from './components/CountdownTimer'
 import CouplesMessage from './components/CouplesMessage'
 import EnvelopeOverlay from './components/EnvelopeOverlay'
 import EventTimeline from './components/EventTimeline'
+import GentleReminders from './components/GentleReminders'
 import MusicPlayer from './components/MusicPlayer'
 import RevealSection from './components/RevealSection'
 import RsvpForm from './components/RsvpForm'
@@ -217,7 +218,12 @@ export default function App() {
             <EventTimeline />
           </RevealSection>
 
-          {/* Section 6: The Finer Details (Attire Guide, Gift Guide, Gentle Reminders) */}
+          {/* Gentle Reminders (immediately after Order of Events) */}
+          <RevealSection id="reminders">
+            <GentleReminders />
+          </RevealSection>
+
+          {/* Section 6: The Finer Details (Attire Guide & Gift Guide) */}
           <RevealSection id="details">
             <AttireGuide />
           </RevealSection>
