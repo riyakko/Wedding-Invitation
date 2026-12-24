@@ -188,6 +188,20 @@ export default function App() {
 
                   {/* Live Countdown Timer */}
                   <CountdownTimer />
+
+                  {/* Scripture Quote */}
+                  <div className="mt-7 w-full">
+                    <FloralDivider className="mx-auto mb-5 w-32 h-5" />
+                    <blockquote className="mx-auto max-w-sm">
+                      <p className="font-serif text-lg sm:text-xl italic leading-relaxed text-ink">
+                        &ldquo;When the time is right, I, the Lord will make it
+                        happen&rdquo;
+                      </p>
+                      <footer className="mt-2 text-[11px] font-medium uppercase tracking-[0.26em] text-taupe">
+                        &mdash; Isaiah 60:22
+                      </footer>
+                    </blockquote>
+                  </div>
                 </div>
               </div>
             </div>

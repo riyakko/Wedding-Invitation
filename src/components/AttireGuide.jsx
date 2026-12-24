@@ -231,7 +231,7 @@ export default function AttireGuide() {
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-taupe-dark">
           Your presence and prayers are more than enough to make our day
           special. If you wish to bless us with a gift, anything from the heart
-          big or small will be lovingly appreciated and treasured.
+          small or big will be lovingly appreciated and treasured.
         </p>
       </div>
 

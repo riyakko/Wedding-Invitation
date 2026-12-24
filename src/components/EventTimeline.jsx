@@ -118,9 +118,14 @@ export default function EventTimeline() {
         {/* Arrival Note */}
         <p className="mx-auto mt-5 max-w-md text-xs sm:text-sm leading-relaxed italic text-taupe-dark">
           &ldquo;To ensure everything runs smoothly, please arrive 30 minutes
-          before the ceremony. This will give you enough time to find your seat,
-          take in the beautiful setup, and be fully present for our special
-          moment.&rdquo;
+          before the ceremony. We kindly ask our guests to arrive at 3:30pm.
+          This will give you enough time to find yourself a seat, take in the
+          beautiful set up and be fully present for our special moment.&rdquo;
+        </p>
+
+        {/* Same Location Notice */}
+        <p className="mx-auto mt-4 max-w-md text-xs sm:text-sm font-medium text-ink">
+          Ceremony and Reception will be held at the same location.
         </p>
 
         {/* Reception Details */}
@@ -154,7 +159,7 @@ export default function EventTimeline() {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>Click the map to get the direction of the venue</span>
+            <span>Click the map to get the direction of the venue and reception</span>
           </a>
         </div>
       </div>

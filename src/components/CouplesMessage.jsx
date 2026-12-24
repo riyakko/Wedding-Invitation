@@ -32,7 +32,9 @@ export default function CouplesMessage() {
             </p>
             <p>
               Thank you for being a part of our journey and for being here to
-              witness our love and commitment to each other.
+              witness our love and commitment to each other. Let&apos;s make
+              beautiful memories together and celebrate the love that brings us
+              all together.
             </p>
           </div>
 

@@ -84,7 +84,7 @@ export default function RsvpForm() {
           </h2>
           <FloralDivider className="mx-auto my-3.5 w-36 h-6" />
           <p className="mx-auto max-w-sm text-sm leading-relaxed text-taupe-dark">
-            We kindly ask our guests to give their response before{' '}
+            We kindly ask our guest to give their answer on or before{' '}
             <span className="font-medium text-ink">January 30, 2027</span>.
           </p>
         </div>
