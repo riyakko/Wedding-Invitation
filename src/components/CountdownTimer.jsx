@@ -1,0 +1,102 @@
+import React, { useEffect, useState } from 'react'
+
+// February 15, 2027 at 4:00 PM CST (Regina, Saskatchewan, UTC-6)
+const TARGET_TIMESTAMP = new Date('2027-02-15T16:00:00-06:00').getTime()
+
+function getTimeRemaining() {
+  const diff = TARGET_TIMESTAMP - Date.now()
+
+  if (diff <= 0) {
+    return {
+      isComplete: true,
+      days: 0,
+      hours: 0,
+      mins: 0,
+      secs: 0,
+    }
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24)
+  const mins = Math.floor((diff / (1000 * 60)) % 60)
+  const secs = Math.floor((diff / 1000) % 60)
+
+  return {
+    isComplete: false,
+    days,
+    hours,
+    mins,
+    secs,
+  }
+}
+
+function padTwo(value) {
+  return String(value).padStart(2, '0')
+}
+
+export default function CountdownTimer() {
+  const [timeLeft, setTimeLeft] = useState(getTimeRemaining)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeLeft(getTimeRemaining())
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  if (timeLeft.isComplete) {
+    return (
+      <div className="mt-10 rounded-2xl border border-champagne-deep bg-ivory-pure/80 px-6 py-8 text-center shadow-xs">
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-taupe">
+          The Day Has Arrived
+        </p>
+        <p className="mt-2 font-script text-4xl text-ink">
+          Today We Say &ldquo;I Do&rdquo;!
+        </p>
+        <p className="mt-2 font-serif text-base italic text-taupe-dark">
+          Celebrating Joseph &amp; Eloisa — February 15, 2027
+        </p>
+      </div>
+    )
+  }
+
+  const units = [
+    { label: 'Days', value: String(timeLeft.days) },
+    { label: 'Hours', value: padTwo(timeLeft.hours) },
+    { label: 'Mins', value: padTwo(timeLeft.mins) },
+    { label: 'Secs', value: padTwo(timeLeft.secs) },
+  ]
+
+  return (
+    <div className="mt-10 w-full">
+      <p className="font-serif text-lg sm:text-xl italic text-taupe-dark">
+        Counting the days until we say &lsquo;I Do&rsquo;
+      </p>
+
+      <div
+        className="mt-5 grid grid-cols-4 gap-2 sm:gap-3.5"
+        aria-live="off"
+        aria-label="Countdown to wedding ceremony"
+      >
+        {units.map((unit) => (
+          <div
+            key={unit.label}
+            className="flex flex-col items-center justify-center rounded-xl border border-champagne-deep/85 bg-ivory-pure/90 px-2 py-3.5 sm:py-4 shadow-[0_6px_18px_-10px_rgba(74,66,59,0.2)]"
+          >
+            <span className="font-serif text-3xl sm:text-4xl font-medium tracking-wide text-ink tabular-nums">
+              {unit.value}
+            </span>
+            <span className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
+              {unit.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-taupe">
+        Regina, Saskatchewan · 4:00 PM CST
+      </p>
+    </div>
+  )
+}
