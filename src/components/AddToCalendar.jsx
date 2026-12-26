@@ -7,7 +7,7 @@ const EVENT_DETAILS = {
   location:
     'Grace Mennonite Church, 2935 Pasqua St. Regina, Saskatchewan, Canada, S4S 2H4',
   description:
-    'Join Joseph and Eloisa to celebrate their Civil Wedding Ceremony & Reception. Please arrive by 3:30 PM (ceremony begins at 4:00 PM, reception at 5:00 PM). Same venue for both.',
+    'Join Joseph & Eloisa to celebrate their Civil Wedding Ceremony & Reception. Please arrive by 3:30 PM (ceremony begins at 4:00 PM, reception at 5:00 PM). Same venue for both.',
   icsFilename: 'joseph-eloisa-wedding.ics',
 }
 

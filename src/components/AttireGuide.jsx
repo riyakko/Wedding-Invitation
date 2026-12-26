@@ -2,10 +2,10 @@ import React from 'react'
 import { FloralDivider } from './BotanicalArt'
 
 const MOTIF_COLORS = [
-  { name: 'Ivory', hex: '#FAF7F2', border: '#D9C5B2' },
+  { name: 'Mocha', hex: '#9C6F44', border: '#7E5632' },
   { name: 'Champagne', hex: '#E6D5B8', border: '#CBB59F' },
   { name: 'Beige', hex: '#D9C5B2', border: '#B9A38D' },
-  { name: 'Taupe', hex: '#8B7E74', border: '#6F635B' },
+  { name: 'Taupe', hex: '#6F635B', border: '#574D46' },
 ]
 
 function AttireIllustrations() {
@@ -16,7 +16,7 @@ function AttireIllustrations() {
       xmlns="http://www.w3.org/2000/svg"
       className="mx-auto mt-6 w-full max-w-[300px]"
       role="img"
-      aria-label="Minimalist 2D illustrations of semi-formal and formal attire in ivory, champagne, beige, and taupe"
+      aria-label="Minimalist 2D illustrations of semi-formal and formal attire in mocha, champagne, beige, and taupe"
     >
       {/* Subtle ground line */}
       <line x1="20" y1="142" x2="300" y2="142" stroke="#D9C5B2" strokeWidth="1" />
@@ -65,33 +65,33 @@ function AttireIllustrations() {
       {/* 3. Taupe Tailored Suit */}
       <g transform="translate(166, 12)">
         <path d="M26 20H42L34 48L26 20Z" fill="#FAF7F2" stroke="#6F635B" strokeWidth="1" />
-        <path d="M34 25L36 42L34 46L32 42L34 25Z" fill="#CBB59F" stroke="#6F635B" strokeWidth="0.8" />
+        <path d="M34 25L36 42L34 46L32 42L34 25Z" fill="#9C6F44" stroke="#6F635B" strokeWidth="0.8" />
         <path
           d="M16 26L26 20L34 48L42 20L52 26L56 76H47L46 46V82H22V46L21 76H12L16 26Z"
-          fill="#8B7E74"
+          fill="#6F635B"
           stroke="#4A423B"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M23 82H45L47 128H37L34 94L31 128H21L23 82Z"
-          fill="#8B7E74"
+          fill="#6F635B"
           stroke="#4A423B"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
       </g>
 
-      {/* 4. Ivory Shirt & Beige Trousers (Semi-Formal) */}
+      {/* 4. Mocha Blazer / Dress Shirt & Beige Trousers (Semi-Formal) */}
       <g transform="translate(234, 16)">
         <path
           d="M16 22L25 18L31 24L37 18L46 22L50 66H42L41 40V70H21V40L20 66H12L16 22Z"
-          fill="#FAF7F2"
-          stroke="#6F635B"
+          fill="#9C6F44"
+          stroke="#6B4726"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        <line x1="31" y1="24" x2="31" y2="70" stroke="#CBB59F" strokeWidth="0.9" />
+        <line x1="31" y1="24" x2="31" y2="70" stroke="#E6D5B8" strokeWidth="0.9" opacity="0.7" />
         <path
           d="M21 70H41L43 124H34L31 86L28 124H19L21 70Z"
           fill="#D9C5B2"

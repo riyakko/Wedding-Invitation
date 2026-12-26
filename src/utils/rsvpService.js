@@ -27,13 +27,21 @@ export async function submitRSVP(data) {
   // Brief simulated network delay for smooth loading feedback
   await new Promise((resolve) => setTimeout(resolve, 650))
 
+  const parsedJoiningCount =
+    data.attending === 'accepts' &&
+    (data.joiningGuestsCount === 1 ||
+      data.joiningGuestsCount === 2 ||
+      data.joiningGuestsCount === 3)
+      ? data.joiningGuestsCount
+      : null
+
   const record = {
     id: `rsvp_${Date.now()}`,
     fullName: data.fullName.trim(),
     contact: data.contact.trim(),
     attending: data.attending, // 'accepts' | 'declines'
-    guests: data.attending === 'accepts' ? Number(data.guests) : 0,
-    message: data.message.trim(),
+    joiningGuestsCount: parsedJoiningCount, // 1 | 2 | 3 | null
+    otherGuests: (data.otherGuests || '').trim() || 'N/A',
     submittedAt: new Date().toISOString(),
   }
 

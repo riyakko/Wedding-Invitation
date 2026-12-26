@@ -41,7 +41,7 @@ export default function CouplesMessage() {
           <FloralDivider className="mx-auto mt-8 mb-5 w-44 h-6" />
 
           <p className="font-serif text-lg sm:text-xl font-semibold tracking-[0.26em] text-ink">
-            &mdash; JOSEPH AND ELOISA &mdash;
+            &mdash; JOSEPH &amp; ELOISA &mdash;
           </p>
           <p className="mt-2 text-[10px] uppercase tracking-[0.3em] text-taupe">
             February 15, 2027 · Regina, Saskatchewan

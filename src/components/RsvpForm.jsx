@@ -7,9 +7,11 @@ const INITIAL_FORM = {
   fullName: '',
   contact: '',
   attending: '',
-  guests: '1',
-  message: '',
+  joiningGuestsCount: null, // 1 | 2 | 3 | null
+  otherGuests: '',
 }
+
+const GUEST_COUNT_OPTIONS = [1, 2, 3]
 
 export default function RsvpForm() {
   const [formData, setFormData] = useState(INITIAL_FORM)
@@ -44,10 +46,23 @@ export default function RsvpForm() {
   }
 
   const handleChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
+    setFormData((prev) => {
+      const next = { ...prev, [field]: value }
+      if (field === 'attending' && value === 'declines') {
+        next.joiningGuestsCount = null
+      }
+      return next
+    })
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }))
     }
+  }
+
+  const handleToggleGuestCount = (count) => {
+    setFormData((prev) => ({
+      ...prev,
+      joiningGuestsCount: prev.joiningGuestsCount === count ? null : count,
+    }))
   }
 
   const handleSubmit = async (event) => {
@@ -135,18 +150,27 @@ export default function RsvpForm() {
               </div>
               {submittedRecord.attending === 'accepts' && (
                 <div className="flex justify-between gap-3">
-                  <dt className="uppercase tracking-wider text-taupe">Guests</dt>
+                  <dt className="uppercase tracking-wider text-taupe">
+                    Joining Guests
+                  </dt>
                   <dd className="font-medium text-ink">
-                    {submittedRecord.guests}{' '}
-                    {submittedRecord.guests === 1 ? 'Guest' : 'Guests'}
+                    {submittedRecord.joiningGuestsCount
+                      ? `${submittedRecord.joiningGuestsCount} ${
+                          submittedRecord.joiningGuestsCount === 1
+                            ? 'Guest'
+                            : 'Guests'
+                        }`
+                      : 'None'}
                   </dd>
                 </div>
               )}
-              {submittedRecord.message && (
+              {submittedRecord.otherGuests && (
                 <div className="border-t border-champagne/60 pt-2">
-                  <dt className="uppercase tracking-wider text-taupe">Note</dt>
-                  <dd className="mt-1 italic text-ink">
-                    &ldquo;{submittedRecord.message}&rdquo;
+                  <dt className="uppercase tracking-wider text-taupe">
+                    Other Guest(s)
+                  </dt>
+                  <dd className="mt-1 font-medium text-ink">
+                    {submittedRecord.otherGuests}
                   </dd>
                 </div>
               )}
@@ -268,46 +292,55 @@ export default function RsvpForm() {
               )}
             </fieldset>
 
-            {/* Conditional Number of Guests */}
-            {formData.attending === 'accepts' && (
-              <div>
-                <label
-                  htmlFor="rsvp-guests"
-                  className="block text-[11px] font-medium uppercase tracking-[0.2em] text-taupe-dark"
-                >
-                  Number of Guests
-                </label>
-                <select
-                  id="rsvp-guests"
-                  value={formData.guests}
-                  onChange={(e) => handleChange('guests', e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-champagne-deep/90 bg-ivory/70 px-4 py-3 text-sm text-ink transition-colors focus:border-taupe-dark focus:bg-ivory-pure focus:outline-none"
-                >
-                  {[1, 2, 3, 4, 5].map((count) => (
-                    <option key={count} value={String(count)}>
-                      {count} {count === 1 ? 'Guest' : 'Guests'}
-                    </option>
-                  ))}
-                </select>
+            {/* 3-Button Guest Count Selector (skippable / toggleable) */}
+            <fieldset>
+              <legend className="block text-[11px] font-medium uppercase tracking-[0.16em] leading-relaxed text-taupe-dark">
+                How many guests will be joining with you?
+              </legend>
+              <p className="mt-0.5 text-xs italic text-taupe">Skip if none.</p>
+              <div
+                className="mt-2.5 grid grid-cols-3 gap-2.5"
+                role="group"
+                aria-label="Number of additional guests joining with you"
+              >
+                {GUEST_COUNT_OPTIONS.map((count) => {
+                  const isSelected = formData.joiningGuestsCount === count
+                  const isDisabled = formData.attending === 'declines'
+                  return (
+                    <button
+                      key={count}
+                      type="button"
+                      disabled={isDisabled}
+                      aria-pressed={isSelected}
+                      onClick={() => handleToggleGuestCount(count)}
+                      className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-serif text-lg font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mocha focus-visible:ring-offset-1 focus-visible:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-45 ${
+                        isSelected
+                          ? 'border-mocha bg-mocha text-ivory-pure shadow-xs'
+                          : 'border-beige-deep bg-champagne/45 text-ink hover:border-mocha/70 hover:bg-beige/60'
+                      }`}
+                    >
+                      {count}
+                    </button>
+                  )
+                })}
               </div>
-            )}
+            </fieldset>
 
-            {/* Dietary Restrictions / Song Request / Message */}
+            {/* Name of Other Guest(s) */}
             <div>
               <label
-                htmlFor="rsvp-message"
-                className="block text-[11px] font-medium uppercase tracking-[0.2em] text-taupe-dark"
+                htmlFor="rsvp-other-guests"
+                className="block text-[11px] font-medium uppercase tracking-[0.16em] leading-relaxed text-taupe-dark"
               >
-                Dietary Restrictions / Song Request / Message for the Couple{' '}
-                <span className="normal-case tracking-normal text-taupe">(Optional)</span>
+                The name of the other guest(s) (or N/A if not applicable).
               </label>
               <textarea
-                id="rsvp-message"
-                rows={3}
-                placeholder="Share any dietary needs, a song you'd love to hear, or a warm note for Joseph & Eloisa..."
-                value={formData.message}
-                onChange={(e) => handleChange('message', e.target.value)}
-                className="mt-1.5 w-full resize-none rounded-xl border border-champagne-deep/90 bg-ivory/70 px-4 py-3 text-sm text-ink placeholder:text-taupe/60 transition-colors focus:border-taupe-dark focus:bg-ivory-pure focus:outline-none"
+                id="rsvp-other-guests"
+                rows={2}
+                placeholder="N/A"
+                value={formData.otherGuests}
+                onChange={(e) => handleChange('otherGuests', e.target.value)}
+                className="mt-1.5 w-full resize-none rounded-xl border border-champagne-deep/90 bg-ivory/70 px-4 py-3 text-sm text-ink placeholder:text-taupe/60 transition-colors focus:border-mocha focus:bg-ivory-pure focus:outline-none"
               />
             </div>
 
