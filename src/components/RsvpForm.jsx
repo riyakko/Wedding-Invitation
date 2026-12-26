@@ -16,6 +16,7 @@ const GUEST_COUNT_OPTIONS = [1, 2, 3]
 export default function RsvpForm() {
   const [formData, setFormData] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
+  const [submitError, setSubmitError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submittedRecord, setSubmittedRecord] = useState(null)
 
@@ -69,10 +70,16 @@ export default function RsvpForm() {
     event.preventDefault()
     if (!validate()) return
 
+    setSubmitError('')
     setIsSubmitting(true)
     try {
       const record = await submitRSVP(formData)
       setSubmittedRecord(record)
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          'Unable to send your RSVP right now. Please try again or contact us at 306-216-9901.',
+      )
     } finally {
       setIsSubmitting(false)
     }
@@ -81,6 +88,7 @@ export default function RsvpForm() {
   const handleReset = () => {
     setFormData(INITIAL_FORM)
     setErrors({})
+    setSubmitError('')
     setSubmittedRecord(null)
   }
 
@@ -343,6 +351,16 @@ export default function RsvpForm() {
                 className="mt-1.5 w-full resize-none rounded-xl border border-champagne-deep/90 bg-ivory/70 px-4 py-3 text-sm text-ink placeholder:text-taupe/60 transition-colors focus:border-mocha focus:bg-ivory-pure focus:outline-none"
               />
             </div>
+
+            {/* Submission Error Alert */}
+            {submitError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-amber-700/40 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-900"
+              >
+                {submitError}
+              </div>
+            )}
 
             {/* Submit Button */}
             <button

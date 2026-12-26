@@ -1,7 +1,9 @@
 const STORAGE_KEY = 'je_wedding_rsvps_2027'
+const RSVP_RECIPIENT_EMAIL = 'falloraneloisa@yahoo.ca'
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RSVP_RECIPIENT_EMAIL}`
 
 /**
- * Retrieves previously submitted RSVPs from localStorage (demo persistence).
+ * Retrieves previously submitted RSVPs from localStorage (local backup).
  */
 export function getStoredRSVPs() {
   try {
@@ -13,20 +15,14 @@ export function getStoredRSVPs() {
 }
 
 /**
- * Isolated RSVP submission handler.
+ * Sends RSVP submissions directly to falloraneloisa@yahoo.ca via FormSubmit AJAX
+ * and keeps a local backup in localStorage.
  *
- * TODO: Connect this function to your preferred backend service when ready:
- *   - Supabase:  await supabase.from('rsvps').insert([record])
- *   - Firebase:  await addDoc(collection(db, 'rsvps'), record)
- *   - Formspree: await fetch('https://formspree.io/f/YOUR_FORM_ID', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record) })
- *   - Google Sheets API / Apps Script Web App: await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(record) })
- *
- * Currently persists responses to localStorage as a working demo.
+ * Note: On the very first submission from the live domain, FormSubmit sends a
+ * one-time activation email to falloraneloisa@yahoo.ca. Once confirmed, all
+ * subsequent RSVPs are delivered straight to her inbox.
  */
 export async function submitRSVP(data) {
-  // Brief simulated network delay for smooth loading feedback
-  await new Promise((resolve) => setTimeout(resolve, 650))
-
   const parsedJoiningCount =
     data.attending === 'accepts' &&
     (data.joiningGuestsCount === 1 ||
@@ -43,6 +39,57 @@ export async function submitRSVP(data) {
     joiningGuestsCount: parsedJoiningCount, // 1 | 2 | 3 | null
     otherGuests: (data.otherGuests || '').trim() || 'N/A',
     submittedAt: new Date().toISOString(),
+  }
+
+  const attendanceLabel =
+    record.attending === 'accepts'
+      ? 'Joyfully Accepts'
+      : 'Regretfully Declines'
+
+  const emailPayload = {
+    _subject: `Wedding RSVP — ${record.fullName} (${attendanceLabel})`,
+    _template: 'table',
+    _captcha: 'false',
+    'Full Name': record.fullName,
+    'Email or Phone': record.contact,
+    Attendance: attendanceLabel,
+    'Joining Guests': record.joiningGuestsCount
+      ? String(record.joiningGuestsCount)
+      : 'None',
+    'Other Guest(s)': record.otherGuests,
+    'Submitted At': new Date(record.submittedAt).toLocaleString('en-CA', {
+      timeZone: 'America/Regina',
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }),
+  }
+
+  // If the guest entered an email address, enable direct Reply-To in Yahoo Mail
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.contact)) {
+    emailPayload._replyto = record.contact
+  }
+
+  const response = await fetch(FORMSUBMIT_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(emailPayload),
+  })
+
+  if (!response.ok) {
+    throw new Error(
+      'Unable to send your RSVP right now. Please try again or contact us directly.',
+    )
+  }
+
+  const result = await response.json().catch(() => ({}))
+  if (result.success === 'false' || result.success === false) {
+    throw new Error(
+      result.message ||
+        'Unable to send your RSVP right now. Please try again or contact us directly.',
+    )
   }
 
   try {
