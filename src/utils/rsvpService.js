@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'je_wedding_rsvps_2027'
-const RSVP_RECIPIENT_EMAIL = 'falloraneloisa@yahoo.ca'
+const RSVP_RECIPIENT_EMAIL = 'kpopcutieloi@gmail.com'
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RSVP_RECIPIENT_EMAIL}`
 
 /**
@@ -15,11 +15,11 @@ export function getStoredRSVPs() {
 }
 
 /**
- * Sends RSVP submissions directly to falloraneloisa@yahoo.ca via FormSubmit AJAX
+ * Sends RSVP submissions directly to kpopcutieloi@gmail.com via FormSubmit AJAX
  * and keeps a local backup in localStorage.
  *
  * Note: On the very first submission from the live domain, FormSubmit sends a
- * one-time activation email to falloraneloisa@yahoo.ca. Once confirmed, all
+ * one-time activation email to kpopcutieloi@gmail.com. Once confirmed, all
  * subsequent RSVPs are delivered straight to her inbox.
  */
 export async function submitRSVP(data) {
