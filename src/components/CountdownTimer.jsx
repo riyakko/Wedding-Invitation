@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 
-// February 15, 2027 at 4:00 PM CST (Regina, Saskatchewan, UTC-6)
-const TARGET_TIMESTAMP = new Date('2027-02-15T16:00:00-06:00').getTime()
+// February 15, 2027 at 4:00 PM CST (America/Regina, SK — UTC-6 year-round, no DST)
+// 16:00 CST = 22:00 UTC (using Date.UTC avoids any mobile Safari/WebView offset parsing quirks)
+const TARGET_TIMESTAMP_UTC = Date.UTC(2027, 1, 15, 22, 0, 0)
 
 function getTimeRemaining() {
-  const diff = TARGET_TIMESTAMP - Date.now()
+  const diff = TARGET_TIMESTAMP_UTC - Date.now()
 
   if (diff <= 0) {
     return {
@@ -95,7 +96,7 @@ export default function CountdownTimer() {
       </div>
 
       <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-taupe">
-        Regina, Saskatchewan · 4:00 PM CST
+        4:00 PM CST · Regina, SK
       </p>
     </div>
   )
