@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 // February 15, 2027 at 4:00 PM CST (America/Regina, SK — UTC-6 year-round, no DST)
 // 16:00 CST = 22:00 UTC (using Date.UTC avoids any mobile Safari/WebView offset parsing quirks)
 const TARGET_TIMESTAMP_UTC = Date.UTC(2027, 1, 15, 22, 0, 0)
 
-function getTimeRemaining() {
-  const diff = TARGET_TIMESTAMP_UTC - Date.now()
+function getTimeRemaining(nowMs = Date.now()) {
+  const diff = TARGET_TIMESTAMP_UTC - nowMs
 
   if (diff <= 0) {
     return {
@@ -31,19 +31,85 @@ function getTimeRemaining() {
   }
 }
 
+/**
+ * Fetches accurate UTC network time so the countdown stays synced to CST (Regina, SK)
+ * even if a viewer's local device clock is set to the wrong date or time.
+ */
+async function fetchNetworkTimeMs() {
+  // 1. Try same-origin HTTP Date header first (instant & zero CORS on Vercel/production)
+  try {
+    const res = await fetch(window.location.href, {
+      method: 'HEAD',
+      cache: 'no-store',
+    })
+    const dateHeader = res.headers.get('date')
+    if (dateHeader) {
+      const parsed = Date.parse(dateHeader)
+      if (!Number.isNaN(parsed)) {
+        // On localhost, the dev server uses the local PC clock, so only trust
+        // the same-origin Date header on real deployed hosts.
+        const isLocalhost =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1'
+        if (!isLocalhost) {
+          return parsed
+        }
+      }
+    }
+  } catch {
+    // Fall through to public time API
+  }
+
+  // 2. Fallback to public HTTPS time API (also works on localhost)
+  try {
+    const res = await fetch(
+      'https://timeapi.io/api/time/current/zone?timeZone=UTC',
+      { cache: 'no-store' },
+    )
+    if (res.ok) {
+      const data = await res.json()
+      if (data?.dateTime) {
+        const isoUtc = data.dateTime.endsWith('Z')
+          ? data.dateTime
+          : `${data.dateTime}Z`
+        const parsed = Date.parse(isoUtc)
+        if (!Number.isNaN(parsed)) {
+          return parsed
+        }
+      }
+    }
+  } catch {
+    // Fall back to local Date.now()
+  }
+
+  return null
+}
+
 function padTwo(value) {
   return String(value).padStart(2, '0')
 }
 
 export default function CountdownTimer() {
-  const [timeLeft, setTimeLeft] = useState(getTimeRemaining)
+  const clockOffsetRef = useRef(0)
+  const [timeLeft, setTimeLeft] = useState(() => getTimeRemaining(Date.now()))
 
   useEffect(() => {
+    let isMounted = true
+
+    fetchNetworkTimeMs().then((networkMs) => {
+      if (!isMounted || networkMs === null) return
+      clockOffsetRef.current = networkMs - Date.now()
+      setTimeLeft(getTimeRemaining(Date.now() + clockOffsetRef.current))
+    })
+
     const interval = setInterval(() => {
-      setTimeLeft(getTimeRemaining())
+      setTimeLeft(getTimeRemaining(Date.now() + clockOffsetRef.current))
     }, 1000)
 
-    return () => clearInterval(interval)
+    return () => {
+      isMounted = false
+      clearInterval(interval)
+    }
   }, [])
 
   if (timeLeft.isComplete) {
